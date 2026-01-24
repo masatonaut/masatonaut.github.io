@@ -22,17 +22,14 @@
             --gradient-sunset: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
             --gradient-ocean: linear-gradient(135deg, #0a192f 0%, #1d3557 100%);
         }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
         html {
             scroll-behavior: smooth;
         }
-
         body {
             font-family: 'Space Grotesk', sans-serif;
             background: var(--ocean-deep);
@@ -40,8 +37,6 @@
             line-height: 1.6;
             overflow-x: hidden;
         }
-
-        /* Animated Background */
         .bg-animation {
             position: fixed;
             top: 0;
@@ -52,7 +47,6 @@
             background: var(--ocean-deep);
             overflow: hidden;
         }
-
         .bg-animation::before {
             content: '';
             position: absolute;
@@ -66,15 +60,12 @@
                 radial-gradient(ellipse at 50% 50%, rgba(100, 223, 223, 0.05) 0%, transparent 50%);
             animation: drift 20s ease-in-out infinite;
         }
-
         @keyframes drift {
             0%, 100% { transform: translate(0, 0) rotate(0deg); }
             25% { transform: translate(2%, 2%) rotate(1deg); }
             50% { transform: translate(-1%, 3%) rotate(-1deg); }
             75% { transform: translate(3%, -1%) rotate(2deg); }
         }
-
-        /* Navigation */
         nav {
             position: fixed;
             top: 0;
@@ -88,7 +79,6 @@
             background: rgba(10, 25, 47, 0.8);
             border-bottom: 1px solid rgba(102, 126, 234, 0.1);
         }
-
         .logo {
             font-size: 1.5rem;
             font-weight: 700;
@@ -97,13 +87,11 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
         .nav-links {
             display: flex;
             gap: 2rem;
             list-style: none;
         }
-
         .nav-links a {
             color: var(--text-secondary);
             text-decoration: none;
@@ -111,7 +99,6 @@
             transition: color 0.3s ease;
             position: relative;
         }
-
         .nav-links a::after {
             content: '';
             position: absolute;
@@ -122,16 +109,12 @@
             background: var(--gradient-sunset);
             transition: width 0.3s ease;
         }
-
         .nav-links a:hover {
             color: var(--text-primary);
         }
-
         .nav-links a:hover::after {
             width: 100%;
         }
-
-        /* Hero Section */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -139,11 +122,9 @@
             padding: 0 10%;
             position: relative;
         }
-
         .hero-content {
             max-width: 800px;
         }
-
         .hero-greeting {
             font-family: 'JetBrains Mono', monospace;
             color: var(--california-blue);
@@ -152,7 +133,6 @@
             opacity: 0;
             animation: fadeInUp 0.6s ease forwards;
         }
-
         .hero-name {
             font-size: clamp(2.5rem, 8vw, 5rem);
             font-weight: 700;
@@ -160,7 +140,6 @@
             opacity: 0;
             animation: fadeInUp 0.6s ease 0.2s forwards;
         }
-
         .hero-tagline {
             font-size: clamp(1.5rem, 4vw, 2.5rem);
             color: var(--text-secondary);
@@ -168,14 +147,12 @@
             opacity: 0;
             animation: fadeInUp 0.6s ease 0.4s forwards;
         }
-
         .hero-tagline span {
             background: var(--gradient-sunset);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
         .hero-description {
             font-size: 1.1rem;
             color: var(--text-secondary);
@@ -184,14 +161,12 @@
             opacity: 0;
             animation: fadeInUp 0.6s ease 0.6s forwards;
         }
-
         .hero-cta {
             display: flex;
             gap: 1rem;
             opacity: 0;
             animation: fadeInUp 0.6s ease 0.8s forwards;
         }
-
         .btn {
             padding: 0.8rem 1.5rem;
             border-radius: 8px;
@@ -202,29 +177,24 @@
             transition: all 0.3s ease;
             cursor: pointer;
         }
-
         .btn-primary {
             background: var(--gradient-sunset);
             color: white;
             border: none;
         }
-
         .btn-primary:hover {
             transform: translateY(-3px);
             box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
         }
-
         .btn-secondary {
             background: transparent;
             color: var(--california-blue);
             border: 2px solid var(--california-blue);
         }
-
         .btn-secondary:hover {
             background: rgba(100, 223, 223, 0.1);
             transform: translateY(-3px);
         }
-
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -235,12 +205,9 @@
                 transform: translateY(0);
             }
         }
-
-        /* Section Styles */
         section {
             padding: 6rem 10%;
         }
-
         .section-title {
             font-size: 2rem;
             margin-bottom: 3rem;
@@ -248,7 +215,6 @@
             align-items: center;
             gap: 1rem;
         }
-
         .section-title::before {
             content: '';
             width: 40px;
@@ -256,33 +222,27 @@
             background: var(--gradient-sunset);
             border-radius: 2px;
         }
-
         .section-title::after {
             content: '';
             flex: 1;
             height: 1px;
             background: rgba(136, 146, 176, 0.2);
         }
-
-        /* About Section */
         .about-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 4rem;
             align-items: center;
         }
-
         .about-text p {
             color: var(--text-secondary);
             margin-bottom: 1.5rem;
         }
-
         .about-highlights {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 1rem;
         }
-
         .highlight-card {
             background: var(--ocean-mid);
             padding: 1.5rem;
@@ -290,35 +250,28 @@
             border: 1px solid rgba(102, 126, 234, 0.2);
             transition: all 0.3s ease;
         }
-
         .highlight-card:hover {
             transform: translateY(-5px);
             border-color: var(--california-blue);
             box-shadow: 0 10px 30px rgba(100, 223, 223, 0.1);
         }
-
         .highlight-icon {
             font-size: 2rem;
             margin-bottom: 0.5rem;
         }
-
         .highlight-title {
             font-size: 0.9rem;
             color: var(--california-blue);
             margin-bottom: 0.25rem;
         }
-
         .highlight-value {
             font-size: 1.1rem;
             font-weight: 600;
         }
-
-        /* Experience Timeline */
         .timeline {
             position: relative;
             padding-left: 2rem;
         }
-
         .timeline::before {
             content: '';
             position: absolute;
@@ -328,13 +281,11 @@
             width: 2px;
             background: linear-gradient(to bottom, var(--california-blue), var(--sunset-orange));
         }
-
         .timeline-item {
             position: relative;
             padding-bottom: 3rem;
             padding-left: 2rem;
         }
-
         .timeline-item::before {
             content: '';
             position: absolute;
@@ -347,36 +298,29 @@
             border: 2px solid var(--california-blue);
             transform: translateX(-5px);
         }
-
         .timeline-date {
             font-family: 'JetBrains Mono', monospace;
             color: var(--california-blue);
             font-size: 0.85rem;
             margin-bottom: 0.5rem;
         }
-
         .timeline-title {
             font-size: 1.25rem;
             margin-bottom: 0.25rem;
         }
-
         .timeline-company {
             color: var(--sunset-orange);
             margin-bottom: 0.75rem;
         }
-
         .timeline-description {
             color: var(--text-secondary);
             font-size: 0.95rem;
         }
-
-        /* Projects Section */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
             gap: 2rem;
         }
-
         .project-card {
             background: var(--ocean-mid);
             border-radius: 16px;
@@ -386,7 +330,6 @@
             position: relative;
             overflow: hidden;
         }
-
         .project-card::before {
             content: '';
             position: absolute;
@@ -399,59 +342,48 @@
             transform-origin: left;
             transition: transform 0.3s ease;
         }
-
         .project-card:hover {
             transform: translateY(-5px);
             border-color: rgba(102, 126, 234, 0.4);
         }
-
         .project-card:hover::before {
             transform: scaleX(1);
         }
-
         .project-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             margin-bottom: 1rem;
         }
-
         .project-icon {
             font-size: 2.5rem;
         }
-
         .project-links {
             display: flex;
             gap: 0.75rem;
         }
-
         .project-links a {
             color: var(--text-secondary);
             font-size: 1.25rem;
             transition: color 0.3s ease;
         }
-
         .project-links a:hover {
             color: var(--california-blue);
         }
-
         .project-title {
             font-size: 1.25rem;
             margin-bottom: 0.75rem;
         }
-
         .project-description {
             color: var(--text-secondary);
             font-size: 0.95rem;
             margin-bottom: 1.5rem;
         }
-
         .project-tech {
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
         }
-
         .tech-tag {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.75rem;
@@ -460,21 +392,17 @@
             padding: 0.25rem 0.75rem;
             border-radius: 20px;
         }
-
-        /* Skills Section */
         .skills-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
         }
-
         .skill-category {
             background: var(--ocean-mid);
             padding: 2rem;
             border-radius: 16px;
             border: 1px solid rgba(102, 126, 234, 0.2);
         }
-
         .skill-category-title {
             color: var(--california-blue);
             font-size: 1rem;
@@ -483,13 +411,11 @@
             align-items: center;
             gap: 0.5rem;
         }
-
         .skill-list {
             display: flex;
             flex-wrap: wrap;
             gap: 0.75rem;
         }
-
         .skill-item {
             background: rgba(102, 126, 234, 0.1);
             padding: 0.5rem 1rem;
@@ -497,13 +423,10 @@
             font-size: 0.9rem;
             transition: all 0.3s ease;
         }
-
         .skill-item:hover {
             background: rgba(102, 126, 234, 0.2);
             transform: translateY(-2px);
         }
-
-        /* Publications */
         .publication-card {
             background: var(--ocean-mid);
             padding: 2rem;
@@ -511,48 +434,39 @@
             border-left: 4px solid var(--sunset-orange);
             margin-bottom: 1.5rem;
         }
-
         .publication-venue {
             font-family: 'JetBrains Mono', monospace;
             color: var(--sunset-orange);
             font-size: 0.85rem;
             margin-bottom: 0.5rem;
         }
-
         .publication-title {
             font-size: 1.1rem;
             margin-bottom: 0.75rem;
         }
-
         .publication-authors {
             color: var(--text-secondary);
             font-size: 0.9rem;
         }
-
-        /* Contact Section */
         .contact-content {
             text-align: center;
             max-width: 600px;
             margin: 0 auto;
         }
-
         .contact-content h3 {
             font-size: 2.5rem;
             margin-bottom: 1rem;
         }
-
         .contact-content p {
             color: var(--text-secondary);
             margin-bottom: 2rem;
         }
-
         .contact-links {
             display: flex;
             justify-content: center;
             gap: 1.5rem;
             margin-top: 2rem;
         }
-
         .contact-link {
             width: 50px;
             height: 50px;
@@ -567,14 +481,11 @@
             transition: all 0.3s ease;
             border: 1px solid rgba(102, 126, 234, 0.2);
         }
-
         .contact-link:hover {
             background: var(--gradient-sunset);
             color: white;
             transform: translateY(-5px);
         }
-
-        /* Footer */
         footer {
             text-align: center;
             padding: 2rem;
@@ -582,20 +493,16 @@
             font-size: 0.9rem;
             border-top: 1px solid rgba(102, 126, 234, 0.1);
         }
-
         footer a {
             color: var(--california-blue);
             text-decoration: none;
         }
-
-        /* Loading State */
         .loading {
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 3rem;
         }
-
         .loading-spinner {
             width: 40px;
             height: 40px;
@@ -604,33 +511,25 @@
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
-
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
-
-        /* Responsive */
         @media (max-width: 768px) {
             nav {
                 padding: 1rem 5%;
             }
-
             .nav-links {
                 display: none;
             }
-
             .hero {
                 padding: 0 5%;
             }
-
             .about-grid {
                 grid-template-columns: 1fr;
             }
-
             section {
                 padding: 4rem 5%;
             }
-
             .projects-grid {
                 grid-template-columns: 1fr;
             }
@@ -639,7 +538,6 @@
 </head>
 <body>
     <div class="bg-animation"></div>
-
     <nav>
         <div class="logo">M.</div>
         <ul class="nav-links">
@@ -650,7 +548,6 @@
             <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
-
     <section class="hero">
         <div class="hero-content">
             <p class="hero-greeting">👋 Hey there, I'm</p>
@@ -666,7 +563,6 @@
             </div>
         </div>
     </section>
-
     <section id="about">
         <h2 class="section-title">About Me</h2>
         <div class="about-grid">
@@ -700,12 +596,11 @@
                 <div class="highlight-card">
                     <div class="highlight-icon">🌏</div>
                     <div class="highlight-title">Languages</div>
-                    <div class="highlight-value">JP / EN / HU</div>
+                    <div class="highlight-value">JP / EN</div>
                 </div>
             </div>
         </div>
     </section>
-
     <section id="experience">
         <h2 class="section-title">Experience</h2>
         <div class="timeline">
@@ -747,7 +642,6 @@
             </div>
         </div>
     </section>
-
     <section id="projects">
         <h2 class="section-title">Projects</h2>
         <div class="projects-grid" id="projects-container">
@@ -756,7 +650,6 @@
             </div>
         </div>
     </section>
-
     <section id="publications">
         <h2 class="section-title">Research & Publications</h2>
         <div class="publication-card">
@@ -774,7 +667,6 @@
             </p>
         </div>
     </section>
-
     <section id="skills">
         <h2 class="section-title">Skills</h2>
         <div class="skills-container">
@@ -822,7 +714,6 @@
             </div>
         </div>
     </section>
-
     <section id="contact">
         <div class="contact-content">
             <h3>Let's Connect 🤙</h3>
@@ -845,14 +736,11 @@
             </div>
         </div>
     </section>
-
     <footer>
         <p>Designed & Built by <a href="https://github.com/masatonaut">Masato</a></p>
-        <p style="margin-top: 0.5rem; font-size: 0.8rem;">🌊 California vibes from Budapest</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">🌊 California vibes</p>
     </footer>
-
     <script>
-        // Fetch GitHub repositories and display them
         const GITHUB_USERNAME = 'masatonaut';
         
         async function fetchRepositories() {
@@ -862,14 +750,12 @@
                 const response = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`);
                 const repos = await response.json();
                 
-                // Filter and sort repos
                 const filteredRepos = repos
                     .filter(repo => !repo.fork && repo.description)
                     .sort((a, b) => b.stargazers_count - a.stargazers_count)
                     .slice(0, 6);
                 
                 if (filteredRepos.length === 0) {
-                    // If no repos with descriptions, show top repos by stars
                     const topRepos = repos
                         .filter(repo => !repo.fork)
                         .sort((a, b) => b.stargazers_count - a.stargazers_count)
@@ -952,7 +838,6 @@
             `).join('');
         }
         
-        // Intersection Observer for scroll animations
         const observerOptions = {
             threshold: 0.1,
             rootMargin: '0px 0px -50px 0px'
@@ -974,7 +859,6 @@
             observer.observe(section);
         });
         
-        // Smooth scroll for nav links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -985,7 +869,6 @@
             });
         });
         
-        // Initialize
         fetchRepositories();
     </script>
 </body>
