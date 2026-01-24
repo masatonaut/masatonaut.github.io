@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masato | AI Engineer & NLP Researcher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ocean-deep: #0a192f;
+            --ocean-mid: #112240;
+            --ocean-light: #1d3557;
+            --sunset-orange: #ff6b35;
+            --sunset-coral: #f7931e;
+            --sunset-pink: #ff7eb3;
+            --california-blue: #64dfdf;
+            --sand: #faf0ca;
+            --text-primary: #e6f1ff;
+            --text-secondary: #8892b0;
+            --gradient-sunset: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --gradient-ocean: linear-gradient(135deg, #0a192f 0%, #1d3557 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--ocean-deep);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: var(--ocean-deep);
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(240, 147, 251, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(100, 223, 223, 0.05) 0%, transparent 50%);
+            animation: drift 20s ease-in-out infinite;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(2%, 2%) rotate(1deg); }
+            50% { transform: translate(-1%, 3%) rotate(-1deg); }
+            75% { transform: translate(3%, -1%) rotate(2deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(10, 25, 47, 0.8);
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-sunset);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-sunset);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-greeting {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--california-blue);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .hero-name {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease 0.2s forwards;
+        }
+
+        .hero-tagline {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease 0.4s forwards;
+        }
+
+        .hero-tagline span {
+            background: var(--gradient-sunset);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease 0.6s forwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease 0.8s forwards;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--gradient-sunset);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--california-blue);
+            border: 2px solid var(--california-blue);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(100, 223, 223, 0.1);
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 10%;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 40px;
+            height: 3px;
+            background: var(--gradient-sunset);
+            border-radius: 2px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(136, 146, 176, 0.2);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .highlight-card {
+            background: var(--ocean-mid);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--california-blue);
+            box-shadow: 0 10px 30px rgba(100, 223, 223, 0.1);
+        }
+
+        .highlight-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-title {
+            font-size: 0.9rem;
+            color: var(--california-blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .highlight-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--california-blue), var(--sunset-orange));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 3rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--ocean-deep);
+            border: 2px solid var(--california-blue);
+            transform: translateX(-5px);
+        }
+
+        .timeline-date {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--california-blue);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-company {
+            color: var(--sunset-orange);
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--ocean-mid);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-sunset);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.4);
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .project-icon {
+            font-size: 2.5rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .project-links a {
+            color: var(--text-secondary);
+            font-size: 1.25rem;
+            transition: color 0.3s ease;
+        }
+
+        .project-links a:hover {
+            color: var(--california-blue);
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--california-blue);
+            background: rgba(100, 223, 223, 0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--ocean-mid);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .skill-category-title {
+            color: var(--california-blue);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-item {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Publications */
+        .publication-card {
+            background: var(--ocean-mid);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--sunset-orange);
+            margin-bottom: 1.5rem;
+        }
+
+        .publication-venue {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--sunset-orange);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .publication-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .publication-authors {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-content p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .contact-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ocean-mid);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .contact-link:hover {
+            background: var(--gradient-sunset);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        footer a {
+            color: var(--california-blue);
+            text-decoration: none;
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--ocean-mid);
+            border-top-color: var(--california-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 0 5%;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 4rem 5%;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <nav>
+        <div class="logo">M.</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#publications">Research</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-greeting">👋 Hey there, I'm</p>
+            <h1 class="hero-name">Masato</h1>
+            <h2 class="hero-tagline">I build <span>intelligent systems</span></h2>
+            <p class="hero-description">
+                NLP Researcher & AI Engineer passionate about making machines understand human language. 
+                Currently preparing for USC while building AI solutions at QuackShift.
+            </p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>
+                    I'm a Computer Science researcher and engineer with a deep passion for Natural Language Processing. 
+                    My journey has taken me from Tokyo 🇯🇵 to Budapest 🇭🇺, and soon to Los Angeles 🇺🇸.
+                </p>
+                <p>
+                    I specialize in building AI systems that understand and generate human language, from RAG-based 
+                    enterprise solutions to cutting-edge research in AMR parsing. When I'm not coding, you'll find 
+                    me exploring the underwater world as a Master Scuba Diver 🤿
+                </p>
+            </div>
+            <div class="about-highlights">
+                <div class="highlight-card">
+                    <div class="highlight-icon">🎓</div>
+                    <div class="highlight-title">Education</div>
+                    <div class="highlight-value">USC MSc (2026)</div>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">📚</div>
+                    <div class="highlight-title">Research</div>
+                    <div class="highlight-value">ACL 2025</div>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">🏆</div>
+                    <div class="highlight-title">Hackathon</div>
+                    <div class="highlight-value">2nd Place</div>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">🌏</div>
+                    <div class="highlight-title">Languages</div>
+                    <div class="highlight-value">JP / EN / HU</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">Mar 2025 - Present</div>
+                <h3 class="timeline-title">AI Engineer & Project Manager</h3>
+                <div class="timeline-company">QuackShift, Tokyo</div>
+                <p class="timeline-description">
+                    Leading AI product development across consulting projects. Building RAG-based systems, 
+                    multimodal AI solutions, and production-ready pipelines with BigQuery, Dify, and FastAPI.
+                </p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Sep 2024 - Aug 2025</div>
+                <h3 class="timeline-title">Machine Learning Researcher</h3>
+                <div class="timeline-company">HUN-REN SZTAKI, Hungary</div>
+                <p class="timeline-description">
+                    NLP research focusing on text summarization. Published at ACL 2025 on enhancing 
+                    AMR parsing with Group Relative Policy Optimization.
+                </p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Jul 2023 - Aug 2024</div>
+                <h3 class="timeline-title">Software Engineer</h3>
+                <div class="timeline-company">Ericsson Hungary, Budapest</div>
+                <p class="timeline-description">
+                    Automated analytics pipelines and visualization systems using Python, Docker, 
+                    Kubernetes, and Jenkins. Followed Agile/Scrum methodologies.
+                </p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Jan 2021 - Aug 2022</div>
+                <h3 class="timeline-title">Data Engineer</h3>
+                <div class="timeline-company">Cybozu, Tokyo</div>
+                <p class="timeline-description">
+                    Built data infrastructure on Google Cloud. Automated ETL workflows with Python, 
+                    SQL, and created dashboards with Power BI and Redash.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid" id="projects-container">
+            <div class="loading">
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="publications">
+        <h2 class="section-title">Research & Publications</h2>
+        <div class="publication-card">
+            <div class="publication-venue">ACL 2025 | XLLM Workshop</div>
+            <h3 class="publication-title">Enhancing AMR Parsing with Group Relative Policy Optimization</h3>
+            <p class="publication-authors">
+                Barta, B., Hamerlik, E., Nyist, M., <strong>Ito, M.</strong>, & Acs, J.
+            </p>
+        </div>
+        <div class="publication-card">
+            <div class="publication-venue">Undergraduate Thesis | ELTE 2025</div>
+            <h3 class="publication-title">Factual Consistency Evaluation Using AMR-Based Error Detection</h3>
+            <p class="publication-authors">
+                <strong>Ito, M.</strong> (Advisor: Judit Ács)
+            </p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-container">
+            <div class="skill-category">
+                <h3 class="skill-category-title">🤖 AI & ML</h3>
+                <div class="skill-list">
+                    <span class="skill-item">PyTorch</span>
+                    <span class="skill-item">HuggingFace</span>
+                    <span class="skill-item">LangChain</span>
+                    <span class="skill-item">NLP</span>
+                    <span class="skill-item">RAG Systems</span>
+                    <span class="skill-item">LLMs</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3 class="skill-category-title">💻 Languages</h3>
+                <div class="skill-list">
+                    <span class="skill-item">Python</span>
+                    <span class="skill-item">JavaScript</span>
+                    <span class="skill-item">SQL</span>
+                    <span class="skill-item">Bash</span>
+                    <span class="skill-item">Haskell</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3 class="skill-category-title">☁️ Infrastructure</h3>
+                <div class="skill-list">
+                    <span class="skill-item">Docker</span>
+                    <span class="skill-item">Kubernetes</span>
+                    <span class="skill-item">GCP</span>
+                    <span class="skill-item">BigQuery</span>
+                    <span class="skill-item">FastAPI</span>
+                    <span class="skill-item">Linux</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3 class="skill-category-title">🛠️ Tools</h3>
+                <div class="skill-list">
+                    <span class="skill-item">Git</span>
+                    <span class="skill-item">Jenkins</span>
+                    <span class="skill-item">Dify</span>
+                    <span class="skill-item">Power BI</span>
+                    <span class="skill-item">Redash</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-content">
+            <h3>Let's Connect 🤙</h3>
+            <p>
+                I'm always interested in hearing about new opportunities, 
+                research collaborations, or just chatting about AI and NLP.
+            </p>
+            <a href="mailto:i.masato0907@gmail.com" class="btn btn-primary">Say Hello</a>
+            <div class="contact-links">
+                <a href="https://github.com/masatonaut" class="contact-link" target="_blank" aria-label="GitHub">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="mailto:i.masato0907@gmail.com" class="contact-link" aria-label="Email">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Designed & Built by <a href="https://github.com/masatonaut">Masato</a></p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">🌊 California vibes from Budapest</p>
+    </footer>
+
+    <script>
+        // Fetch GitHub repositories and display them
+        const GITHUB_USERNAME = 'masatonaut';
+        
+        async function fetchRepositories() {
+            const container = document.getElementById('projects-container');
+            
+            try {
+                const response = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`);
+                const repos = await response.json();
+                
+                // Filter and sort repos
+                const filteredRepos = repos
+                    .filter(repo => !repo.fork && repo.description)
+                    .sort((a, b) => b.stargazers_count - a.stargazers_count)
+                    .slice(0, 6);
+                
+                if (filteredRepos.length === 0) {
+                    // If no repos with descriptions, show top repos by stars
+                    const topRepos = repos
+                        .filter(repo => !repo.fork)
+                        .sort((a, b) => b.stargazers_count - a.stargazers_count)
+                        .slice(0, 6);
+                    
+                    displayRepos(topRepos.length > 0 ? topRepos : repos.slice(0, 6));
+                } else {
+                    displayRepos(filteredRepos);
+                }
+            } catch (error) {
+                console.error('Error fetching repos:', error);
+                container.innerHTML = `
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div class="project-icon">📂</div>
+                        </div>
+                        <h3 class="project-title">Check out my GitHub</h3>
+                        <p class="project-description">
+                            Visit my GitHub profile to see all my projects and contributions.
+                        </p>
+                        <a href="https://github.com/${GITHUB_USERNAME}" class="btn btn-secondary" target="_blank">
+                            View GitHub →
+                        </a>
+                    </div>
+                `;
+            }
+        }
+        
+        function displayRepos(repos) {
+            const container = document.getElementById('projects-container');
+            
+            const languageColors = {
+                'Python': '#3572A5',
+                'JavaScript': '#f1e05a',
+                'TypeScript': '#3178c6',
+                'Jupyter Notebook': '#DA5B0B',
+                'HTML': '#e34c26',
+                'CSS': '#563d7c',
+                'Haskell': '#5e5086',
+                'Shell': '#89e051',
+                'Java': '#b07219',
+                'C++': '#f34b7d',
+                'Go': '#00ADD8',
+                'Rust': '#dea584'
+            };
+            
+            const icons = ['🚀', '🤖', '📊', '🔬', '💡', '⚡', '🌐', '📱', '🛠️', '🎯'];
+            
+            container.innerHTML = repos.map((repo, index) => `
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">${icons[index % icons.length]}</div>
+                        <div class="project-links">
+                            <a href="${repo.html_url}" target="_blank" aria-label="GitHub">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                </svg>
+                            </a>
+                            ${repo.homepage ? `
+                            <a href="${repo.homepage}" target="_blank" aria-label="Live Demo">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/>
+                                </svg>
+                            </a>
+                            ` : ''}
+                        </div>
+                    </div>
+                    <h3 class="project-title">${repo.name}</h3>
+                    <p class="project-description">${repo.description || 'No description available'}</p>
+                    <div class="project-tech">
+                        ${repo.language ? `
+                        <span class="tech-tag" style="border-left: 3px solid ${languageColors[repo.language] || '#8892b0'}">
+                            ${repo.language}
+                        </span>
+                        ` : ''}
+                        ${repo.stargazers_count > 0 ? `<span class="tech-tag">⭐ ${repo.stargazers_count}</span>` : ''}
+                        ${repo.forks_count > 0 ? `<span class="tech-tag">🔀 ${repo.forks_count}</span>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+        
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Initialize
+        fetchRepositories();
+    </script>
+</body>
+</html>
